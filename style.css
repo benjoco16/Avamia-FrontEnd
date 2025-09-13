@@ -1,0 +1,138 @@
+body {
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: 
+        linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+        url('https://images.pexels.com/photos/796580/pexels-photo-796580.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260')
+        no-repeat center center/cover;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.fruit-wrapper {
+    background: #fff;
+    margin: auto;
+    border: 2px solid #333;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.fruit-wrapper h1 {
+    text-align: center;
+    color: #007bff;
+    font-weight: 900;
+    padding: 0;
+    font-style: italic;
+    margin: 0;
+    line-height: 3rem;
+}
+ul.fruits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+ul.fruits li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: .8rem 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+ul.fruits li:hover {
+    cursor: pointer;
+}
+ul.fruits li .price {
+    margin-left: auto;
+    font-weight: normal;
+    color: #8a8787;
+}
+ul.fruits li:nth-child(odd) {
+    background: #222;
+    color: #fff;
+}
+ul.fruits li:nth-child(even) {
+    background: #fff;
+    color: #000;
+}
+ul.fruits li#apple i {
+    color:red;
+}
+ul.fruits li#carrot i {
+    color:orange;
+}
+
+ul.fruits li#lemon i {
+    color:yellow;
+}
+
+ul.fruits li#pepper i {
+    color:green;
+}
+ul.fruits li:hover { color: white; }
+ul.fruits #apple:hover, ul.fruits #lemon:hover { background: #007bff; }
+ul.fruits #carrot:hover, ul.fruits #pepper:hover { background: #dc3545; }
+ul.fruits li#apple:hover i, ul.fruits li#carrot:hover i, ul.fruits li#lemon:hover i, ul.fruits li#pepper:hover i { color: rgb(56, 55, 55); }
+/* Info text sticks above footer */
+.info {
+    background: #f3f3f3;
+    padding: 2rem 2%;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+.info p {
+    max-width: 1040px;
+    margin: 0 auto;
+}
+/* Footer always at the bottom */
+footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+
+/* Mobile first approach */
+@media (max-width: 767px) {
+    /** Fade Background ***/
+    body {
+        background: linear-gradient(
+            to bottom,
+        rgba(255,255,255,0.5) 0%,     /* strong white at the top */
+        rgba(255,255,255,0.5) 25%,    /* keep white until ~25% */
+        rgba(255,255,255,0.4) 75%,      /* start fading out */
+        rgba(255,255,255,0) 100%      /* fully transparent at bottom */
+        ),
+        url('https://images.pexels.com/photos/796580/pexels-photo-796580.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260')
+        no-repeat center center/cover;
+    }
+    .container {
+        display: block;
+        position: relative;
+    }
+    .fruit-wrapper {
+        width: 100%;
+        max-width: 100%;
+        border: none;
+        border-top: 2px dashed #000;
+        border-bottom: 2px dashed #000;
+        margin-top: 25px;
+    }
+    .info {
+        display: none;
+    }
+    footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+    }
+}
